@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Art 16x16</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="head">
+        <h1>Pixel Art</h1>
+    </div>
+
+    <div id="container"></div>
+
+    <div class="bouttons">
+        <input type="color" id="colorpicker" value="#ffffff">
+        <button onclick="reinitialiser()">Reinitialiser</button>
+        <label><input type="checkbox" id="choix">  Supprimer</label>
+    </div>
+
+    <p>By Julie Iarisoa</p>
+<script>
+    function getColor(){
+        return document.getElementById("colorpicker").value;
+    }
+
+    function numeroid(id){
+        const check = document.getElementById("choix").checked;
+        const color = check ? "gray" : getColor();
+
+        document.getElementById(id).style.background = color;
+        sauvegarder();
+    }
+
+    function reinitialiser(){
+        for (let i = 1; i <= 256; i++){
+            document.getElementById(i).style.background = "gray";
+        }
+        document.getElementById("choix").checked = false;
+        localStorage.removeItem("dessin");
+    }
+
+    // Générer la grille
+    let html = "<div class='ligne'>";
+    for(let i = 1; i <= 256; i++){
+        html += `<div class="care" onclick="numeroid(${i})" id="${i}"></div>`;
+        if (i % 16 === 0 && i !== 256) html += "</div><div class='ligne'>";
+    }
+    html += "</div>";
+    document.getElementById("container").innerHTML = html;
+
+    // STOCKAGE
+    function sauvegarder() {
+        const data = [];
+        for (let i = 1; i <= 256; i++) {
+            data.push(document.getElementById(i).style.background || "gray");
+        }
+        localStorage.setItem("dessin", JSON.stringify(data));
+    }
+
+    function charger() {
+        let data = JSON.parse(localStorage.getItem("dessin"));
+        if (!data) return;
+
+        for (let i = 1; i <= 256; i++) {
+            document.getElementById(i).style.background = data[i - 1];
+        }
+    }
+
+    charger();
+</script>
+
+</body>
+</html>

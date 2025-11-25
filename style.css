@@ -1,0 +1,84 @@
+*{ 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+} 
+
+body{ 
+    background: #000; 
+    font-family: "Poppins", Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+} 
+
+.head{ 
+    text-align: center; 
+    padding: min(2rem, 5%) min(5rem, 5%) 0; 
+} 
+
+.head h1{ 
+    font-size: clamp(24px, 5vw, 48px); 
+    background: linear-gradient(90deg, #ff68d4, #ec00a9, #7b5bff); 
+    -webkit-background-clip: text; 
+    -webkit-text-fill-color: transparent; 
+    margin-bottom: min(10px, 2vw); 
+} 
+
+p{ 
+    font-size: clamp(14px, 2.5vw, 18px); 
+    color: #d6cfcfb2; 
+    margin: min(10px, 2vw) 0 min(15px, 3vw);  
+    text-align: center;
+} 
+
+.ligne{ 
+    display: flex; 
+    justify-content: center; 
+} 
+
+.care{ 
+    width: min(25px, 3vw); 
+    height: min(25px, 3vw);
+    border: 1px solid black; 
+    background: gray; 
+}
+
+#container{
+    padding: min(1rem, 5%); 
+    border-radius: 5px 5px 0 0;
+    background: #065a9225;
+    width: min(450px, 50vw);
+}
+
+.bouttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: min(1rem, 5%); 
+    background: #065a9225;
+    width: min(450px, 50vw);
+    border-radius: 0 0 5px 5px;
+}
+
+#colorpicker{
+    width: min(30px, 30vw);
+    height: min(30px, 30vw);
+    border: none;
+}
+
+.bouttons button {
+    padding: min(6px, 1.2vw) min(12px, 2vw);
+    font-size: clamp(8px, 1.2vw, 12px);
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    background: rgb(191, 191, 231);
+}
+
+label{
+    color: #fff;
+    display: flex;
+    align-items: center;
+}
